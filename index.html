@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlionShop Store</title>
+<link rel="stylesheet" href="https://googleapis.com">
+<style>
+:root{--g:#18181B;--b:#B68D5C;--m:#F5F2EB;--p:#6B6B70;--t:#9E5A47}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Fredoka',sans-serif}
+body{background:var(--m);color:var(--g);padding-bottom:40px}
+header{background:var(--m);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(182,141,92,.2)}
+.brand{display:flex;align-items:center;gap:8px}
+.pin-btn{background:none;border:none;color:var(--b);font-size:1.2rem;cursor:pointer}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.c-btn{padding:8px 15px;border:1px solid rgba(182,141,92,.5);background:transparent;color:var(--g);border-radius:20px;white-space:nowrap;font-size:.86rem;font-weight:500}
+.c-btn.act{background:var(--g);color:var(--m);font-weight:600}
+.c-btn.add{border-style:dashed;color:var(--t);border-color:var(--t)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:8px 16px 24px}
+.card{display:flex;flex-direction:column;position:relative}
+.img-box{position:relative;width:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#e8e3d9;margin-bottom:8px}
+.img-box img{width:100%;height:100%;object-fit:cover}
+.badge{position:absolute;top:8px;left:8px;background:var(--t);color:#fff;font-size:.62rem;font-weight:700;padding:3px 7px;border-radius:4px}
+.del-btn{position:absolute;top:8px;right:8px;background:#dc2626;color:#fff;border:none;width:25px;height:25px;border-radius:50%;font-weight:700;display:none}
+body.owner .del-btn{display:block}
+.c-cat{font-family:'Chakra Petch',sans-serif;font-size:.68rem;font-weight:700;color:var(--t);text-transform:uppercase;margin-bottom:2px}
+.c-tit{font-size:.95rem;font-weight:600;margin-bottom:4px}
+.c-desc{font-size:.76rem;color:var(--p);margin-bottom:8px}
+.c-bot{margin-top:auto}
+.price{font-size:.92rem;font-weight:700;margin-bottom:6px}
+.price span{font-weight:400;color:var(--p);font-size:.82rem}
+.div-box{background:rgba(158,90,71,.12);color:var(--t);font-size:.74rem;font-weight:600;padding:4px 7px;border-radius:4px;margin-bottom:8px;display:inline-block}
+.wa-btn{background:var(--b);color:#fff;text-decoration:none;padding:9px;border-radius:6px;font-size:.8rem;font-weight:600;display:block;text-align:center}
+.pickup{background:var(--g);color:var(--m);margin:10px 16px 24px;padding:22px 18px;border-radius:10px}
+.pk-tag{font-family:'Chakra Petch',sans-serif;color:var(--b);font-size:.72rem;font-weight:700;letter-spacing:1.5px;margin-bottom:6px}
+.pk-tit{font-size:1.35rem;font-weight:700;margin-bottom:12px}
+.pk-row{font-size:.84rem;color:#d4d4d8;margin-bottom:8px}
+.maps-btn{display:inline-block;background:var(--b);color:#fff;text-decoration:none;padding:9px 14px;border-radius:6px;font-size:.82rem;font-weight:600;margin-top:8px}
+footer{padding:10px 16px 20px;border-top:1px solid rgba(182,141,92,.25);margin:0 16px}
+.f-bcv,.f-copy{font-size:.78rem;color:var(--p);margin-top:6px}
+.owner-btn{background:none;border:none;color:var(--p);font-size:.82rem;margin-top:12px;font-weight:600;cursor:pointer}
+#panel{display:none;background:#fff;margin:12px 16px;padding:15px;border-radius:10px;border:1.5px solid var(--b)}
+body.owner #panel{display:block}
+.fg{margin-bottom:9px}
+.fg label{display:block;font-size:.78rem;font-weight:600;color:var(--p);margin-bottom:3px}
+.fg input,.fg select{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;background:var(--m)}
+.sv-btn{background:var(--g);color:#fff;border:none;padding:10px;border-radius:6px;width:100%;font-weight:600;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+<div style="width:24px"></div>
+<div class="brand">
+<svg width="34" height="34" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#EFECE6"/><rect x="10" y="48" width="12" height="4" fill="#18181B"/><rect x="78" y="48" width="12" height="4" fill="#B68D5C"/><path d="M35 42 L43 22 Q50 14 57 22 L68 53 L35 42 Z" fill="#18181B"/><path d="M33 47 L69 59 L75 76 Q76 80 71 80 L61 80 L57 68 L43 68 L39 80 L29 80 Q24 80 25 76 L33 47 Z M46 56 L54 56 L50 45 Z" fill="#B68D5C"/></svg>
+<svg width="135" height="38" viewBox="0 0 260 74"><text x="130" y="42" text-anchor="middle" font-family="'Fredoka',sans-serif" font-weight="700" font-size="45" letter-spacing="-0.5"><tspan fill="#18181B">A</tspan><tspan fill="#B68D5C">lionS</tspan><tspan fill="#18181B">hop</tspan></text><text x="130" y="67" text-anchor="middle" font-family="'Chakra Petch',sans-serif" font-weight="700" font-size="22" letter-spacing="3" fill="#18181B">STORE</text></svg>
+</div>
+<button class="pin-btn" onclick="document.getElementById('retiro').scrollIntoView()">📍</button>
+</header>
+
+<section id="panel">
+<h3 style="margin-bottom:10px">⚙️ Modo Dueño</h3>
+<div class="fg"><label>Tasa BCV (Bs):</label><input type="number" step="0.01" id="i-bcv"></div>
+<div class="fg"><label>WhatsApp (Ej: 584141234567):</label><input type="text" id="i-wa"></div>
+<div class="fg"><label>Dirección de Retiro:</label><input type="text" id="i-dir"></div>
+<div class="fg"><label>Horario:</label><input type="text" id="i-hor"></div>
+<div class="fg"><label>Link Google Maps:</label><input type="text" id="i-map"></div>
+<button class="sv-btn" onclick="svSet()">Guardar Datos</button>
+<hr style="margin:12px 0">
+<h4 style="color:var(--t);margin-bottom:8px">+ Nuevo Producto</h4>
+<div class="fg"><label>Nombre:</label><input type="text" id="p-nom"></div>
+<div class="fg"><label>Descripción:</label><input type="text" id="p-desc"></div>
+<div class="fg"><label>Categoría:</label><select id="p-cat"></select></div>
+<div class="fg"><label>Precio ($):</label><input type="number" step="0.01" id="p-pre"></div>
+<div class="fg"><label>Oferta en Divisas ($ - Opcional):</label><input type="number" step="0.01" id="p-div"></div>
+<div class="fg"><label>Foto:</label><input type="file" id="p-img" accept="image/*"></div>
+<button class="sv-btn" style="background:var(--b)" onclick="addP()">Publicar</button>
+</section>
+
+<nav class="cats" id="c-bar"></nav>
+<main class="grid" id="p-grid"></main>
+
+<section class="pickup" id="retiro">
+<div class="pk-tag">PUNTO DE RETIRO</div>
+<h2 class="pk-tit">Visítanos y retira tu pedido en persona</h2>
+<div class="pk-row">📍 <span id="d-dir"></span></div>
+<div class="pk-row">🕒 <span id="d-hor"></span></div>
+<a id="d-map" href="#" target="_blank" class="maps-btn">Abrir en Google Maps ↗</a>
+</section>
+
+<footer>
+<div class="f-bcv">Tasa BCV: Bs. <span id="d-bcv">0,00</span></div>
+<div class="f-copy">© 2026 ALIONSHOP. Todos los derechos reservados.</div>
+<button class="owner-btn" onclick="togEd()">🔒 Modo Dueño</button>
+</footer>
+
+<script>
+const pHttp="https://",imgDef="data:image/svg+xml;utf8,<svg xmlns='"+pHttp+"www.w3.org/2000/svg' width='300' height='400'><rect width='300' height='400' fill='%23EAE5DC'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='20' fill='%23B68D5C'>AlionShop</text></svg>";
+let st=JSON.parse(localStorage.getItem('alionV6'))||{bcv:50.00,wa:"584140000000",dir:"Maracaibo, Edo. Zulia",hor:"Lunes a sábado · 9:00 a.m. – 6:00 p.m.",map:pHttp+"https://google.com",cats:["Todos","Ofertas","Bolsos","Perfumes","Carteras","Vasos","Relojes","Monederos","Billeteras"],prods:[{id:1,n:"Bolso Elegante",d:"Acabado premium con herrajes dorados",c:"Bolsos",p:25,div:20,i:imgDef},{id:2,n:"Perfume 100ml",d:"Fragancia duradera importada",c:"Perfumes",p:40,div:0,i:imgDef}]};
+let curCat="Todos";
+const fmtBs=v=>v.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function sv(){localStorage.setItem('alionV6',JSON.stringify(st));ren()}
+function togEd(){if(!document.body.classList.contains('owner')){if(prompt("Código de acceso:")!=="1212")return alert("Código incorrecto")}document.body.classList.toggle('owner');if(document.body.classList.contains('owner')){document.getElementById('i-bcv').value=st.bcv;document.getElementById('i-wa').value=st.wa;document.getElementById('i-dir').value=st.dir;document.getElementById('i-hor').value=st.hor;document.getElementById('i-map').value=st.map;window.scrollTo(0,0)}}
+function svSet(){st.bcv=parseFloat(document.getElementById('i-bcv').value)||st.bcv;st.wa=document.getElementById('i-wa').value.trim();st.dir=document.getElementById('i-dir').value.trim();st.hor=document.getElementById('i-hor').value.trim();st.map=document.getElementById('i-map').value.trim()||(pHttp+"https://google.com");sv();alert("Guardado")}
+function addC(){const c=prompt("Nueva categoría:");if(c&&!st.cats.includes(c.trim())){st.cats.push(c.trim());sv()}}
+function addP(){const n=document.getElementById('p-nom').value.trim(),d=document.getElementById('p-desc').value.trim(),c=document.getElementById('p-cat').value,p=parseFloat(document.getElementById('p-pre').value),div=parseFloat(document.getElementById('p-div').value)||0,f=document.getElementById('p-img');if(!n||isNaN(p))return alert("Falta nombre o precio");const go=im=>{st.prods.unshift({id:Date.now(),n,d,c,p,div,i:im});document.getElementById('p-nom').value="";document.getElementById('p-desc').value="";document.getElementById('p-pre').value="";document.getElementById('p-div').value="";f.value="";sv()};if(f.files&&f.files[0]){const r=new FileReader();r.onload=e=>go(e.target.result);r.readAsDataURL(f.files[0])}else go(imgDef)}
+function delP(id){if(confirm("¿Eliminar?")){st.prods=st.prods.filter(x=>x.id!==id);sv()}}
+function ren(){document.getElementById('d-bcv').innerText=fmtBs(st.bcv);document.getElementById('d-dir').innerText=st.dir;document.getElementById('d-hor').innerText=st.hor;document.getElementById('d-map').href=st.map;const of=st.prods.filter(x=>x.div>0).length;const cb=document.getElementById('c-bar'),cs=document.getElementById('p-cat');cb.innerHTML="";cs.innerHTML="";st.cats.forEach(c=>{const b=document.createElement('button');b.className=`c-btn ${curCat===c?'act':''}`;b.innerText=c==="Ofertas"?`Ofertas (${of})`:c;b.onclick=()=>{curCat=c;ren()};cb.appendChild(b);if(c!=="Todos"&&c!=="Ofertas"){const o=document.createElement('option');o.value=c;o.innerText=c;cs.appendChild(o)}});const ab=document.createElement('button');ab.className='c-btn add';ab.innerText='+ Categoría';ab.onclick=addC;cb.appendChild(ab);const g=document.getElementById('p-grid');g.innerHTML="";let l=st.prods;if(curCat==="Ofertas")l=st.prods.filter(x=>x.div>0);else if(curCat!=="Todos")l=st.prods.filter(x=>x.c===curCat);l.forEach(x=>{const bs=fmtBs(x.p*st.bcv),dt=x.div>0?` (Oferta divisa: $${x.div})`:"",m=encodeURIComponent(`Hola AlionShop! Me interesa: *${x.n}* - $${x.p} / Bs. ${bs}${dt}`),wa=pHttp+"wa.me/"+st.wa+"?text="+m;g.innerHTML+=`<div class="card"><div class="img-box">${x.div>0?'<span class="badge">OFERTA EN DIVISAS</span>':''}<button class="del-btn" onclick="delP(${x.id})">X</button><img src="${x.i}"></div><div class="c-cat">${x.c}</div><div class="c-tit">${x.n}</div><div class="c-desc">${x.d||''}</div><div class="c-bot"><div class="price">$${x.p} <span>/ Bs. ${bs}</span></div>${x.div>0?`<div class="div-box">Descuento en divisa: $${x.div}</div>`:''}<a href="${wa}" target="_blank" class="wa-btn">💬 Pedir por WhatsApp</a></div></div>`})}
+ren();
+</script>
+</body>
+</html>
